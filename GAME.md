@@ -56,6 +56,22 @@ Every puzzle was audited against the Kathy Rain 2 standard — a blind player mu
 
 No puzzle uses a verb the game has not taught first (the Broken Sword "goat test"): combining is taught by the ink in P2 before the magnet line in P4; stamping is taught in P1 before it gates every later letter.
 
+### Playtest proof (what we actually ran)
+
+- `?selftest=1` runs the full P1–P7 logic walkthrough in the browser and
+  reports it in the status line: 32 steps, 5/5 letters, no orphan items.
+- `?autoplay=1` plays the whole game through the real input path — the
+  same clicks a human makes, with hit-testing, dialogue topics, inventory
+  combining and overlays: 62 clicks, 5/5 letters, farewell complete, win
+  screen open. It caught a real bug a human would have hit: Wulan stood
+  entirely inside the telephone box's click rect, so she was unclickable.
+  The fix is a rule, not a patch: where hotspots overlap, the smallest
+  one wins (input.js, step 6).
+- Moon-logic audit: every puzzle was checked for a visible in-world
+  reason (the stamp needs ink, ink needs soot + rainwater, the cat wants
+  fish, the ferryman wants a coin, the address is rebuilt from three
+  torn pieces) — 7/7 puzzles pass.
+
 ## Controls
 
 - **Click** a person to talk, an object to take or use it, an inventory item then the world to use the item there. **Click two inventory items** to combine them.

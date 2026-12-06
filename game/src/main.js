@@ -192,6 +192,15 @@ if (params.get('selftest') === '1') {
   }
 }
 
+// Autoplay (?autoplay=1): the full P1–P7 playthrough through the real
+// input path, for headless playtesting. It runs after boot, on its own
+// clock, and reports in the status line.
+if (params.get('autoplay') === '1') {
+  import('./autoplay.js').then((m) => m.runAutoplay(game, statusEl, () => render(ctx, game))).catch((err) => {
+    statusEl.textContent = 'AUTOPLAY FAILED to start: ' + err.message;
+  });
+}
+
 if (shotName) {
   stageShot(shotName, game.state);
   // Render a fixed frame count so every animation lands identically.

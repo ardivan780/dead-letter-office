@@ -143,11 +143,18 @@ export function handlePointer(game, x, y, button) {
     }
   }
 
-  // 6. Hotspots (right-click = look).
+  // 6. Hotspots (right-click = look). Where two hotspots overlap, the
+  // smallest one wins: a ghost standing in front of a telephone box must
+  // be clickable, not hidden behind the box.
   const hotspots = visibleHotspots(state, state.scene);
+  const hits = [];
   for (const h of hotspots) {
     const [hx, hy, hw, hh] = h.rect;
-    if (x >= hx && x <= hx + hw && y >= hy && y <= hy + hh) {
+    if (x >= hx && x <= hx + hw && y >= hy && y <= hy + hh) hits.push(h);
+  }
+  hits.sort((a, b) => (a.rect[2] * a.rect[3]) - (b.rect[2] * b.rect[3]));
+  for (const h of hits) {
+    {
       if (button === 2) {
         narrate(game, h.look);
         return;

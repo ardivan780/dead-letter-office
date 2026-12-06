@@ -137,7 +137,10 @@ export function useItemOn(state, itemId, sceneId, hotspotId) {
     if (recipient && recipient !== itemId) {
       return { text: 'They look at the letter, then at you, gently. "That one is not for me," they say. "A letter knows its reader. This one is still looking."' };
     }
-    if (hotspotId === 'lastbox' && itemId === 'letter5') return { text: 'The last mailbox waits. But the letter has no name on it. Who is it for? The ghosts told you, each in their own way — open the deduction board and choose.', openDeduct: 'final' };
+    if (hotspotId === 'lastbox' && itemId === 'letter5') {
+      if (state.flags.finalDeduced) return { text: 'You know who it is for now. Put Letter 5 in the box.', final: true };
+      return { text: 'The last mailbox waits. But the letter has no name on it. Who is it for? The ghosts told you, each in their own way — open the deduction board and choose.', openDeduct: 'final' };
+    }
     if (hotspotId === 'lastbox') return { text: 'That letter already has its reader, out in the world. The last mailbox is only for the letter with no name.' };
     return { text: 'You hold the letter out. Nothing takes it. Letters are particular: they only go to the reader whose name they carry.' };
   }
