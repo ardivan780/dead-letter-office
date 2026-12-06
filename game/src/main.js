@@ -180,6 +180,18 @@ if (params.get('continue') === '1') {
   const saved = loadGame();
   if (saved) game.state = { ...createState(), ...saved, dialog: null, overlay: null };
 }
+// In-browser self test (?selftest=1): runs the automated walkthrough and
+// reports the result in the status line, so a headless browser run can
+// prove the whole puzzle chain without a human clicking.
+if (params.get('selftest') === '1') {
+  try {
+    const res = runWalkthrough();
+    statusEl.textContent = `WALKTHROUGH OK: ${res.steps.length} steps, ${res.letters}/5 letters, inventory: ${res.inventory.join(', ')}`;
+  } catch (err) {
+    statusEl.textContent = 'WALKTHROUGH FAILED: ' + err.message;
+  }
+}
+
 if (shotName) {
   stageShot(shotName, game.state);
   // Render a fixed frame count so every animation lands identically.
@@ -188,7 +200,9 @@ if (shotName) {
   document.title = 'Dead Letter Office — shot ' + shotName;
 } else {
   game.state.narration = 'Your first night as courier. Pak Pos is waiting by the desk — and so is the stamp.';
-  statusEl.textContent = 'Dead Letter Office: a point and click adventure. Deliver five letters to five ghosts before dawn.';
+  if (params.get('selftest') !== '1') {
+    statusEl.textContent = 'Dead Letter Office: a point and click adventure. Deliver five letters to five ghosts before dawn.';
+  }
   startMotif(game.state.settings.sound, 'office');
   requestAnimationFrame(frame);
 }
